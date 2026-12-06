@@ -99,7 +99,7 @@ Use creator posts supplied by the user and permitted test fixtures. Benchmark in
 
 Measure acquisition success separately from parse success; complete recipe coverage; exact quantity/unit fidelity; retained optional ingredients, substitutions and notes; invented facts; user correction time; latency, energy use and model/device availability; recovery after closing the share sheet/app; duplicate handling. A fast importer with fabricated quantities should fail the fidelity criterion even when every field is populated.
 
-The design was synthesized and published at the user’s request as [GitHub issue #3](https://github.com/OwenVey/calendish-ios/issues/3). Source precedence is accepted: prefer the linked recipe page, falling back to the caption/description. First-release written-content scope and first-recipe behavior are accepted. Remote processing, missing-information flags, invented recipe content, and manual recovery requests are rejected. Partial saves through the existing editor and existing default servings/zero times are accepted. Audio transcription, subtitle extraction, and video-frame OCR are deferred. Unresolved technical work includes native acquisition verification for the target platforms, live share payload inspection, Instagram acquisition/policy verification, and a real extraction corpus. Competitor popularity is not established by this research; feature availability alone does not demonstrate a universal “must-have.”
+The design was synthesized and published at the user’s request as [GitHub issue #3](https://github.com/OwenVey/calendish/issues/3). Source precedence is accepted: prefer the linked recipe page, falling back to the caption/description. First-release written-content scope and first-recipe behavior are accepted. Remote processing, missing-information flags, invented recipe content, and manual recovery requests are rejected. Partial saves through the existing editor and existing default servings/zero times are accepted. Audio transcription, subtitle extraction, and video-frame OCR are deferred. Unresolved technical work includes native acquisition verification for the target platforms, live share payload inspection, Instagram acquisition/policy verification, and a real extraction corpus. Competitor popularity is not established by this research; feature availability alone does not demonstrate a universal “must-have.”
 
 ## Bounded acquisition feasibility follow-up
 
@@ -125,7 +125,7 @@ Test YouTube's official description request with a configured restricted API key
 
 ## Published specification
 
-The accepted design was published using to-spec as [GitHub issue #3](https://github.com/OwenVey/calendish-ios/issues/3), labelled ready-for-agent. The full local specification is [Social recipe import](../social-recipe-import.md). No app implementation was made during this research/design session.
+The accepted design was published using to-spec as [GitHub issue #3](https://github.com/OwenVey/calendish/issues/3), labelled ready-for-agent. The full local specification is [Social recipe import](../social-recipe-import.md). No app implementation was made during this research/design session.
 
 ## Implementation acquisition check
 
