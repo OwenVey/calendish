@@ -1,6 +1,6 @@
 # Hands-free cook mode
 
-Design interview complete. All decisions below were accepted during the interview. At the product owner's request, the synthesized implementation spec was published as [GitHub issue #2](https://github.com/OwenVey/calendish-ios/issues/2), labeled `ready-for-agent`. Implementation and physical-device acceptance have not started.
+Design interview complete. All decisions below were accepted during the interview. At the product owner's request, the synthesized implementation spec was published as [GitHub issue #2](https://github.com/OwenVey/calendish/issues/2), labeled `ready-for-agent`. Implementation and physical-device acceptance have not started.
 
 ## Confirmed decisions
 

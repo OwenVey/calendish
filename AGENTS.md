@@ -16,7 +16,7 @@ Before building, run `./scripts/format.sh` to apply SwiftFormat, then `./scripts
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `OwenVey/calendish-ios` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues for `OwenVey/calendish` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

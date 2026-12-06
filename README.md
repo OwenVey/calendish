@@ -213,7 +213,7 @@ Use a scoped CLI token for automated runs. Administrative test keys stay in memo
 - Offline shopping with queued changes
 - Undo for grocery clearing and meal changes
 
-Ideas and bugs are tracked in [GitHub Issues](https://github.com/OwenVey/calendish-ios/issues).
+Ideas and bugs are tracked in [GitHub Issues](https://github.com/OwenVey/calendish/issues).
 
 <div align="center">
 <br>
