@@ -1,6 +1,6 @@
 # Auto plan a week of dinners
 
-Published as [GitHub issue #4](https://github.com/OwenVey/calendish-ios/issues/4), labeled `ready-for-agent`.
+Published as [GitHub issue #4](https://github.com/OwenVey/calendish/issues/4), labeled `ready-for-agent`.
 
 ## Problem Statement
 
@@ -114,4 +114,4 @@ The user confirmed this approach: test primarily through the existing HouseholdS
 - This specification synthesizes the settled design interview, including the correction that dinners use each recipe's default servings rather than a common weekly count. The testing approach was separately confirmed.
 - Respect the existing personal/household recipe-ownership and household onboarding/ownership ADRs: plans belong to households, all members may edit them, personal recipes survive household changes, and planned meals preserve saved recipe versions and serving counts.
 - Current manual meal suggestions are limited to three favorites/highly rated recipes and use strict exclusions. Auto planning must not inherit that restricted pool unchanged.
-- Publish this specification as a GitHub issue in OwenVey/calendish-ios with ready-for-agent. Implementation is a subsequent task.
+- Publish this specification as a GitHub issue in OwenVey/calendish with ready-for-agent. Implementation is a subsequent task.

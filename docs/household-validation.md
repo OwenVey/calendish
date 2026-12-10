@@ -1,6 +1,6 @@
 # Household and recipe ownership validation
 
-Issue: [#1](https://github.com/OwenVey/calendish-ios/issues/1). Validated October 7, 2026.
+Issue: [#1](https://github.com/OwenVey/calendish/issues/1). Validated October 7, 2026.
 
 ## Checks
 

@@ -2,7 +2,7 @@ import Foundation
 
 /// Pages outside the app. Rows for links that aren't set yet stay hidden.
 enum AppLinks {
-    static let feedback = URL(string: "https://github.com/OwenVey/calendish-ios/issues/new")!
+    static let feedback = URL(string: "https://github.com/OwenVey/calendish/issues/new")!
     /// The numeric ID from the app's App Store URL.
     static let appStoreID: String? = nil
     static let privacyPolicy: URL? = nil

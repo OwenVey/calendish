@@ -18,7 +18,9 @@ Active GitHub rulesets require PRs for both `develop` and `main`, block branch d
 - Into `develop`: use `gh pr merge --squash` for a feature branch, and `gh pr merge --merge` when bringing `main` back into `develop`. GitHub permits both methods; choosing between them is a convention.
 - Into `main`: use `gh pr merge --merge`. GitHub enforces merge commits only, preserving shared history for subsequent releases.
 
-GitHub does not restrict the source branch of PRs into `main`. Required approvals and required build, test, or lint checks are not configured. Run the repository's applicable checks before merging; the rulesets do not verify them.
+GitHub does not restrict the source branch of PRs into `main`. Required approvals and required build, test, or lint checks are not configured.
+
+Releases and hotfix merges need no local lint, build, or simulator runs. Feature PRs are checked before they land in `develop`, and Xcode Cloud's `Internal TestFlight` build of `main` is the release check. Don't run `format.sh`, `lint.sh`, `run-sim.sh`, or `run-device.sh` for a release or for merging `main` back into `develop`. A hotfix branch's own code change still gets the normal checks.
 
 ## Version
 

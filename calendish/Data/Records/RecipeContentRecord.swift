@@ -16,10 +16,11 @@ nonisolated struct RecipeContentRecord: Encodable, Sendable {
     var recipeLink: String?
     var category: String?
     var yieldText: String?
+    var notes: String
     enum CodingKeys: String, CodingKey {
         case title, summary, minutes, servings, tags, symbol, ingredients, steps
         case imagePath = "image_path", prepMinutes = "prep_minutes", cookMinutes = "cook_minutes", recipeLink = "recipe_link"
-        case category, yieldText = "yield_text"
+        case category, yieldText = "yield_text", notes
     }
 
     func encode(to encoder: Encoder) throws {
@@ -34,6 +35,7 @@ nonisolated struct RecipeContentRecord: Encodable, Sendable {
         try container.encode(symbol, forKey: .symbol)
         try container.encode(ingredients, forKey: .ingredients)
         try container.encode(steps, forKey: .steps)
+        try container.encode(notes, forKey: .notes)
         // Write explicit nulls so clearing a field, such as removing a photo, clears the column.
         try container.encode(imagePath, forKey: .imagePath)
         try container.encode(recipeLink, forKey: .recipeLink)
