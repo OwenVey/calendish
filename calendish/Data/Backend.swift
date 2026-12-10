@@ -17,13 +17,15 @@ extension Recipe {
                   tags: row.tags, symbol: row.symbol, ingredients: row.ingredients, steps: row.steps,
                   isFavorite: favorites.contains(row.id), imagePath: row.imagePath, recipeLink: row.recipeLink,
                   category: row.category.flatMap(RecipeCategory.init(matching:)), yieldText: row.yieldText,
+                  notes: row.notes ?? "",
                   owner: row.ownerID.map { .person($0, shared: row.isShared ?? false) } ?? (row.householdID == nil ? nil : .household),
                   revision: row.revision)
     }
     var content: RecipeContentRecord {
         RecipeContentRecord(title: title, summary: summary, minutes: minutes, prepMinutes: prepMinutes, cookMinutes: cookMinutes,
                             servings: servings, tags: tags, symbol: symbol, ingredients: ingredients, steps: steps,
-                            imagePath: imagePath, recipeLink: recipeLink, category: category?.rawValue, yieldText: yieldText)
+                            imagePath: imagePath, recipeLink: recipeLink, category: category?.rawValue, yieldText: yieldText,
+                            notes: notes)
     }
 }
 

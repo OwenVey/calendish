@@ -21,6 +21,7 @@ struct SocialRecipeImportTests {
         try await firstOfSeveralRecipes()
         try await oneRecipeWithIngredientsForEachPart()
         try await captionEdgeCases()
+        try await pastedTextKeepsItsNotes()
         try await cancellingStopsTheImport()
         try await recipeSitesStillUseTheirMetadata()
         if RecipeTextImporter.modelIsAvailable {
@@ -49,6 +50,28 @@ struct SocialRecipeImportTests {
         expect(recipe.prepMinutes, 0)
         expect(recipe.cookMinutes, 0)
         expect(recipe.recipeLink, link.absoluteString)
+    }
+
+    static func pastedTextKeepsItsNotes() async throws {
+        let recipe = try await RecipeTextImporter.parse("""
+            Lemon Bars
+            Ingredients
+            1 cup flour
+            2 lemons
+            Instructions
+            1. Mix the crust.
+            2. Bake for 20 minutes.
+            Recipe Notes
+            • Keeps in the fridge for 3 days.
+
+            Meyer lemons work too.
+            Nutrition Facts
+            Calories: 210
+            """, usesModel: false)
+        expect(recipe.recipe.steps, ["Mix the crust.", "Bake for 20 minutes."])
+        expect(recipe.recipe.notes, "Keeps in the fridge for 3 days.\n\nMeyer lemons work too.")
+        let withoutNotes = try await RecipeTextImporter.parse("Toast\nIngredients\n1 slice bread\nInstructions\nToast it.", usesModel: false)
+        expect(withoutNotes.recipe.notes, "")
     }
 
     static func instagramShareLinkCaption() async throws {

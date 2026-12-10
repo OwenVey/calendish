@@ -38,9 +38,11 @@ struct RecipeDraftTestApp: App {
         fresh.fields.isShared = false
         fresh.fields.sourceLink = " https://example.com/recipe "
         fresh.fields.yieldText = " 2 bowls "
+        fresh.fields.notes = "  Keeps for 3 days.\n "
         let id = fresh.fields.id
         let recovered = draft()
-        try expect(recovered.fields.id == id && recovered.fields.title == "  Noodles  " && recovered.isDirty,
+        try expect(recovered.fields.id == id && recovered.fields.title == "  Noodles  " && recovered.fields.notes == "  Keeps for 3 days.\n "
+            && recovered.isDirty,
                    "Autosave restores content and new recipe identity")
         var firstAcknowledgment: (() -> Void)?
         try expect(recovered.save(knownTags: ["Dinner"]) { _, _, acknowledge in
@@ -55,8 +57,8 @@ struct RecipeDraftTestApp: App {
         retry.save(knownTags: []) { recipe, _, acknowledge in submitted = recipe; secondAcknowledgment = acknowledge }
         try expect(submitted?.title == "Noodles" && submitted?.ingredients.map(\.text) == ["2 cups flour"] && submitted?.steps == ["Mix."],
                    "Save normalizes recipe content")
-        try expect(submitted?.recipeLink == "https://example.com/recipe" && submitted?.yieldText == "2 bowls" && submitted?.owner == .person(account, shared: false),
-                   "Save retains source, yield and sharing choice")
+        try expect(submitted?.recipeLink == "https://example.com/recipe" && submitted?.yieldText == "2 bowls" && submitted?.notes == "Keeps for 3 days." && submitted?.owner == .person(account, shared: false),
+                   "Save retains source, yield, notes and sharing choice")
         try expect(submitted?.minutes == 0, "Saving a recipe without times does not invent a duration")
         firstAcknowledgment?()
         try expect(draft().isDirty, "Older identical save cannot clear a newer unacknowledged submission")
