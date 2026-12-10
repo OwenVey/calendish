@@ -53,6 +53,8 @@ struct RecipeShare {
         if !steps.isEmpty {
             sections.append((["Steps"] + steps.enumerated().map { "\($0.offset + 1). \($0.element)" }).joined(separator: "\n"))
         }
+        let notes = recipe.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !notes.isEmpty { sections.append("Notes\n\(notes)") }
         if let sourceURL {
             sections.append("Source: \(sourceURL.absoluteString)")
         }

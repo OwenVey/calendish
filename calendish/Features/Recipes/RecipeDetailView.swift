@@ -141,6 +141,12 @@ struct RecipeDetailView: View {
                         }
                     }
                 }
+                if !recipe.notes.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionHeading(title: "Recipe notes")
+                        Text(recipe.notes).lineSpacing(5).frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
                 if let reviewedRecipeID { RecipeNotesSection(recipeID: reviewedRecipeID) }
             }.padding(20)
             .coordinateSpace(.named("recipeContent"))

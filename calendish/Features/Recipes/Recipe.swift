@@ -20,6 +20,9 @@ struct Recipe: Identifiable, Hashable, Codable {
     var category: RecipeCategory?
     /// What the recipe makes when that isn't just servings, such as "24 cookies".
     var yieldText: String?
+    /// General notes from whoever wrote the recipe, like storage or substitution tips.
+    /// Members' own notes on a recipe are reviews.
+    var notes = ""
     /// Who the recipe belongs to. Nil for a planned meal's saved version.
     var owner: RecipeOwner?
     /// Counts content edits on the server, so a save can confirm it captures the version someone reviewed.

@@ -139,6 +139,12 @@ struct RecipeEditorView: View {
                     }
                 }
                 Section {
+                    TextField("Storage, substitutions, or tips", text: $editing.fields.notes, axis: .vertical)
+                        .lineLimit(3...10)
+                } header: {
+                    Text("Notes")
+                }
+                Section {
                     if !editing.fields.tags.isEmpty {
                         FlowLayout {
                             ForEach(editing.fields.tags, id: \.self) { tag in

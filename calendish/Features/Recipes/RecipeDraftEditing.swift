@@ -17,6 +17,7 @@ final class RecipeDraftEditing {
         var category: RecipeCategory?
         var servings: Int
         var yieldText: String
+        var notes: String
         var prepMinutes: Int
         var cookMinutes: Int
         var tags: [String]
@@ -52,7 +53,7 @@ final class RecipeDraftEditing {
         let source = recipe ?? imported?.recipe
         let fields = Fields(id: source?.id ?? UUID(), title: source?.title ?? "", summary: source?.summary ?? "",
             sourceLink: source?.recipeLink ?? "", category: source?.category, servings: source?.servings ?? defaultServings,
-            yieldText: source?.yieldText ?? "", prepMinutes: source?.prepMinutes ?? 0, cookMinutes: source?.cookMinutes ?? 0,
+            yieldText: source?.yieldText ?? "", notes: source?.notes ?? "", prepMinutes: source?.prepMinutes ?? 0, cookMinutes: source?.cookMinutes ?? 0,
             tags: source?.tags ?? [], ingredients: source.flatMap { $0.ingredients.isEmpty ? nil : $0.ingredients } ?? [Ingredient(text: "")],
             steps: source.flatMap { $0.steps.isEmpty ? nil : $0.steps.map { Step(text: $0) } } ?? [Step()],
             photo: imported?.photo.flatMap(UIImage.init(data:)).flatMap { RecipePhotos.uploadData(for: $0) },
@@ -84,7 +85,7 @@ final class RecipeDraftEditing {
         if let data = defaults.data(forKey: key), let saved = try? JSONDecoder().decode(StoredDraft.self, from: data) {
             fields = Fields(id: saved.id, title: saved.title, summary: saved.summary, sourceLink: saved.recipeLink ?? "",
                 category: saved.category.flatMap(RecipeCategory.init(matching:)), servings: saved.servings,
-                yieldText: saved.yieldText ?? "", prepMinutes: saved.prepMinutes, cookMinutes: saved.cookMinutes,
+                yieldText: saved.yieldText ?? "", notes: saved.notes ?? "", prepMinutes: saved.prepMinutes, cookMinutes: saved.cookMinutes,
                 tags: saved.tags, newTag: saved.newTag, ingredients: saved.ingredients,
                 steps: saved.steps.map { Step(text: $0) }, photo: saved.photo,
                 removesPhoto: saved.removesPhoto, isShared: saved.isShared ?? seed.isShared)
@@ -145,6 +146,7 @@ final class RecipeDraftEditing {
         recipe.category = fields.category
         let yield = fields.yieldText.trimmingCharacters(in: .whitespacesAndNewlines)
         recipe.yieldText = yield.isEmpty ? nil : yield
+        recipe.notes = fields.notes.trimmingCharacters(in: .whitespacesAndNewlines)
         recipe.prepMinutes = fields.prepMinutes
         recipe.cookMinutes = fields.cookMinutes
         recipe.servings = fields.servings
@@ -174,7 +176,7 @@ final class RecipeDraftEditing {
 
     private func encoded(revision: UUID? = nil) -> Data? {
         let stored = StoredDraft(id: fields.id, title: fields.title, summary: fields.summary, recipeLink: fields.sourceLink,
-            category: fields.category?.rawValue, servings: fields.servings, yieldText: fields.yieldText,
+            category: fields.category?.rawValue, servings: fields.servings, yieldText: fields.yieldText, notes: fields.notes,
             prepMinutes: fields.prepMinutes, cookMinutes: fields.cookMinutes, tags: fields.tags, newTag: fields.newTag,
             ingredients: fields.ingredients, steps: fields.steps.map(\.text), photo: fields.photo,
             removesPhoto: fields.removesPhoto, isShared: fields.isShared, revision: revision)
@@ -192,6 +194,7 @@ final class RecipeDraftEditing {
         var category: String?
         var servings: Int
         var yieldText: String?
+        var notes: String?
         var prepMinutes: Int
         var cookMinutes: Int
         var tags: [String]

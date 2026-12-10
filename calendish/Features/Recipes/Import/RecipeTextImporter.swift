@@ -17,6 +17,7 @@ enum RecipeTextImporter {
                     // Lines under clear headings are exact, while the model can skip or reword them.
                     if !fromHeadings.ingredients.isEmpty { recipe.ingredients = fromHeadings.ingredients }
                     if !fromHeadings.steps.isEmpty { recipe.steps = fromHeadings.steps }
+                    recipe.notes = fromHeadings.notes
                     return ImportedRecipe(recipe: recipe)
                 }
             } catch let error as CancellationError {
@@ -163,7 +164,9 @@ enum RecipeTextImporter {
     private static let stepsHeading = #/(?i)(instructions|directions|method|preparation|steps|how to( make( it)?)?|to make)/#
     /// A part of the ingredients, like "For the sauce:", which can stand in for an ingredients heading.
     private static let sectionHeading = #/(?i)for the [\p{L} ]+/#
-    private static let endHeading = #/(?i)(notes?|recipe notes|tips|nutrition( facts| information)?|equipment|video|did you make this.*)/#
+    private static let endHeading = #/(?i)((recipe |cook(’|')?s )?notes?|tips|nutrition( facts| information)?|equipment|video|did you make this.*)/#
+    /// The end headings whose lines are kept as the recipe's notes.
+    private static let notesHeading = #/(?i)((recipe |cook(’|')?s )?notes?|tips)/#
 
     private static func isHeading(_ line: String, _ pattern: Regex<some Any>) -> Bool {
         let line = line.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
@@ -199,6 +202,7 @@ enum RecipeTextImporter {
             let end = lines[(stepsStart + 1)..<recipeEnd].firstIndex { endsRecipe($0) } ?? recipeEnd
             steps = lines[(stepsStart + 1)..<end].map(cleanLine)
         }
+        let noteText = notes(in: lines, after: stepsStart ?? ingredientsStart, before: recipeEnd)
         // The first short line above the lists that isn't a sentence or page chrome like "Jump to Recipe".
         // Posts with several recipes number them, like "Recipe 1: Garlic Noodles".
         let title = (lines[..<(ingredientsStart ?? stepsStart ?? lines.endIndex)].first { isTitle($0) } ?? "")
@@ -212,7 +216,17 @@ enum RecipeTextImporter {
         return Recipe(title: title, summary: "", prepMinutes: prep, cookMinutes: cook > 0 ? cook : max(0, total - prep),
                       servings: servings ?? PreferenceKey.servingsForNewRecipes, tags: [], symbol: "fork.knife",
                       ingredients: ingredients.filter { !$0.isEmpty }.map { Ingredient(text: $0) },
-                      steps: steps.filter { !$0.isEmpty })
+                      steps: steps.filter { !$0.isEmpty }, notes: noteText)
+    }
+
+    /// Lines under a "Notes" or "Tips" heading after the recipe's lists, up to the next heading or sign-off.
+    private static func notes(in lines: [String], after start: Int?, before end: Int) -> String {
+        guard let start, let heading = lines.indices.first(where: { $0 > start && $0 < end && isHeading(lines[$0], notesHeading) })
+        else { return "" }
+        let notesEnd = lines[(heading + 1)..<end].firstIndex { endsRecipe($0) } ?? end
+        return lines[(heading + 1)..<notesEnd].map(cleanLine)
+            .split(whereSeparator: \.isEmpty).map { $0.joined(separator: "\n") }
+            .joined(separator: "\n\n")
     }
 
     private static let servingsLine = #/(?i)(for|serves|makes)?\s*\d+\s*(servings?|portions?|people)?/#

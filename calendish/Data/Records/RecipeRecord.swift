@@ -21,6 +21,8 @@ nonisolated struct RecipeRecord: Decodable, Sendable {
     var recipeLink: String?
     var category: String?
     var yieldText: String?
+    /// Absent from planned meals saved before recipes had notes.
+    var notes: String?
     /// Absent from a planned meal's saved version.
     var revision: Int?
     enum CodingKeys: String, CodingKey {
@@ -28,6 +30,6 @@ nonisolated struct RecipeRecord: Decodable, Sendable {
         case id, title, summary, minutes, servings, tags, symbol, ingredients, steps
         case imagePath = "image_path"
         case prepMinutes = "prep_minutes", cookMinutes = "cook_minutes", recipeLink = "recipe_link"
-        case category, yieldText = "yield_text", revision
+        case category, yieldText = "yield_text", notes, revision
     }
 }
